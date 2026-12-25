@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Surprise</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0; font-family:Georgia, serif; text-align:center; color:#fff; background:#0a0a0a; min-height:100vh; padding:30px 20px; border:1px solid #d4af37; margin:8px;}
+.small{letter-spacing:4px; font-size:12px; color:#d4af37;}
+.line{width:60px; height:1px; background:#d4af37; margin:15px auto;}
+h1{font-size:42px; line-height:1.1; font-weight:normal; font-style:italic; margin:10px 0;}
+h1 span{font-style:normal; font-size:26px; letter-spacing:1px;}
+.gift{font-size:60px; color:#d4af37; margin:5px 0;}
+#timer{display:flex; justify-content:center; gap:12px; margin:30px 0 20px;}
+.box{background:rgba(255,255,255,0.05); border:1px solid #d4af37; border-radius:15px; padding:15px 10px; min-width:85px;}
+.box b{font-size:34px; color:#e8c97a; display:block; font-weight:normal;}
+.box span{font-size:11px; color:#d4af37; letter-spacing:2px;}
+.date{font-size:28px; font-style:italic;}
+.sub{font-size:13px; letter-spacing:3px; color:#d4af37;}
+#main{display:none; padding:20px;}
+#main.show{display:block;}
+.card{background:rgba(255,255,255,0.05); border:1px solid #d4af37; border-radius:20px; padding:25px 18px;}
+button{padding:14px 30px; font-size:16px; border-radius:30px; background:#d4af37; color:#000; font-weight:bold; width:100%; max-width:280px; font-family:Georgia; border:none;}
+audio{width:100%; margin:15px 0;}
+.dot{position:fixed; width:3px; height:3px; background:gold; border-radius:50%; opacity:0.7;}
+</style>
+</head>
+<body>
+<div class="dot" style="top:10%; left:15%;"></div>
+<div class="dot" style="top:20%; left:85%;"></div>
+<div class="dot" style="top:40%; left:10%;"></div>
+<div class="dot" style="top:70%; left:90%;"></div>
+
+<div id="locked">
+<p class="small">— A LITTLE SURPRISE!🎁 —</p>
+<div class="line"></div>
+<div class="gift">✦</div>
+<h1>Something<br>Special<br><span>IS WAITING FOR YOU</span></h1>
+<div class="line"></div>
+<div id="timer">
+<div class="box"><b id="h">08</b><span>HOURS</span></div>
+<div class="box"><b id="m">32</b><span>MINUTES</span></div>
+<div class="box"><b id="s">15</b><span>SECONDS</span></div>
+</div>
+<p style="font-size:20px; font-weight:bold; letter-spacing:4px; color:#d4af37;">A LITTLE SURPRISE</p>
+<p class="date">26 December</p>
+<p class="sub">AT 12:00 AM</p>
+<p style="margin-top:30px; font-size:14px; color:#ccc; font-style:italic;">Made with love, just for you</p>
+</div>
+
+<div id="main">
+<div class="card">
+<h1 style="font-size:34px;">Happy Birthday!🫣❣️<br>My love</h1>
+<p style="font-size:17px; line-height:1.8; font-style:italic;">Finally it's 12! Listen, this is only for you...</p>
+<audio controls><source src="voice.mp3" type="audio/mpeg"></audio>
+<p style="font-size:17px; line-height:1.8;">I love you so much.<br>May Allah bless you with endless happiness, Ameen.</p>
+<button onclick="alert('Happy Birthday My love!')">Click For Surprise</button>
+</div>
+</div>
+
+<script>
+let target = new Date("Dec 26, 2026 00:00:00").getTime();
+function update(){
+let now = new Date().getTime();
+let diff = target - now;
+if(diff <= 0){document.getElementById("locked").style.display="none"; document.getElementById("main").classList.add("show"); return;}
+document.getElementById("h").innerHTML = Math.floor(diff/(1000*60*60));
+document.getElementById("m").innerHTML = Math.floor((diff%(1000*60*60))/(1000*60));
+document.getElementById("s").innerHTML = Math.floor((diff%(1000*60))/1000);
+}
+setInterval(update,1000); update();
+</script>
+</body>
+</html>
